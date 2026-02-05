@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giss Smile Parfume - Luxury Fragrance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">GISS SMILE</a>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#products" onclick="showSection('products')">Produk</a></li>
+                <li><a href="#about" onclick="showSection('about')">Tentang</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Kontak</a></li>
+                <li><a href="#admin" onclick="showSection('admin')">Admin</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>GISS SMILE PARFUME</h1>
+            <p>LUXURY FRAGRANCE COLLECTION</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#products" class="btn" onclick="showSection('products')">Lihat Koleksi</a>
+                <a href="#about" class="btn btn-secondary" onclick="showSection('about')">Tentang Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <h2 class="section-title">Koleksi Parfum Eksklusif</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about" style="display: none;">
+        <h2 class="section-title">Tentang Giss Smile Parfume</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 5px 30px var(--shadow); animation: fadeInUp 0.6s ease-out;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;">🌸</div>
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Cerita Kami</h3>
+                </div>
+                
+                <div style="line-height: 1.8; color: #555; margin-bottom: 2rem;">
+                    <p style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--secondary);">Giss Smile Parfume</strong> lahir dari kecintaan mendalam terhadap seni pembuatan parfum dan keinginan untuk membawa kebahagiaan melalui aroma yang indah. Sejak didirikan, kami berkomitmen untuk menciptakan koleksi parfum eksklusif yang tidak hanya berbau harum, tetapi juga mampu membangkitkan emosi dan kenangan istimewa.
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem;">
+                        Setiap botol parfum kami adalah hasil dari perpaduan sempurna antara bahan-bahan berkualitas premium dari berbagai penjuru dunia. Kami bekerja sama dengan para perfumer terbaik untuk menciptakan aroma yang unik, elegan, dan tahan lama.
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem;">
+                        Filosofi kami sederhana: <em style="color: var(--accent);">"Setiap semprotan adalah senyuman"</em>. Kami percaya bahwa parfum yang tepat dapat meningkatkan kepercayaan diri, menciptakan kesan yang tak terlupakan, dan menemani setiap momen spesial dalam hidup Anda.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary);">Visi Kami</h4>
+                        <p style="color: #666; line-height: 1.6;">Menjadi brand parfum pilihan utama yang menghadirkan kebahagiaan dan kepercayaan diri melalui aroma berkualitas premium</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">💎</div>
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary);">Kualitas Premium</h4>
+                        <p style="color: #666; line-height: 1.6;">Menggunakan bahan-bahan pilihan terbaik dengan konsentrasi Eau de Parfum untuk ketahanan maksimal</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌍</div>
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary);">Ramah Lingkungan</h4>
+                        <p style="color: #666; line-height: 1.6;">Berkomitmen pada praktik berkelanjutan dan kemasan yang dapat didaur ulang</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 10px; color: white; text-align: center;">
+                    <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 1rem;">Mengapa Memilih Kami?</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">✓</div>
+                            <p>100% Original</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">✓</div>
+                            <p>Garansi Uang Kembali</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">✓</div>
+                            <p>Pengiriman Cepat</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">✓</div>
+                            <p>Customer Service 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="display: none;">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Contact Info -->
+                <div style="background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 30px var(--shadow); animation: fadeIn 0.6s ease-out;">
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 2rem; color: var(--primary);">Informasi Kontak</h3>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 2rem; color: var(--secondary);">📍</div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Alamat</h4>
+                                <p style="color: #666; line-height: 1.6;">Jl. Salagedang 2<br> CIpunagara <br>Indonesia</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 2rem; color: var(--secondary);">📧</div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Email</h4>
+                                <p style="color: #666;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="620b0c040d22050b1111110f0b0e074c010d0f">[email&#160;protected]</a></p>
+                                <p style="color: #666;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0f7c7a7f7f607d7b4f68667c7c7c6266636a216c6062">[email&#160;protected]</a></p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 2rem; color: var(--secondary);">📱</div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Telepon & WhatsApp</h4>
+                                <p style="color: #666;">+62 812-3456-7890</p>
+                                <p style="color: #666;">+62 821-9876-5432</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <div style="font-size: 2rem; color: var(--secondary);">🕐</div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Jam Operasional</h4>
+                                <p style="color: #666;">Senin - Jumat: 09.00 - 18.00 WIB</p>
+                                <p style="color: #666;">Sabtu: 09.00 - 15.00 WIB</p>
+                                <p style="color: #666;">Minggu & Tanggal Merah: Tutup</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Media Sosial</h4>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="#" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: #1877f2; color: white; text-decoration: none; border-radius: 8px; transition: var(--transition);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <span style="font-size: 1.5rem;">📘</span> Facebook
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; text-decoration: none; border-radius: 8px; transition: var(--transition);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <span style="font-size: 1.5rem;">📷</span> Instagram
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: #25d366; color: white; text-decoration: none; border-radius: 8px; transition: var(--transition);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <span style="font-size: 1.5rem;">💬</span> WhatsApp
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: #ff0000; color: white; text-decoration: none; border-radius: 8px; transition: var(--transition);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <span style="font-size: 1.5rem;">📹</span> YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div style="background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 30px var(--shadow); animation: fadeIn 0.6s ease-out 0.2s backwards;">
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 2rem; color: var(--primary);">Kirim Pesan</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Nama Lengkap *</label>
+                            <input type="text" name="name" required placeholder="Masukkan nama Anda">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required placeholder="nama@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nomor Telepon</label>
+                            <input type="tel" name="phone" placeholder="+62 812-xxxx-xxxx">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Subjek *</label>
+                            <select name="subject" required>
+                                <option value="">Pilih Subjek</option>
+                                <option value="product">Pertanyaan Produk</option>
+                                <option value="order">Status Pesanan</option>
+                                <option value="complaint">Keluhan</option>
+                                <option value="partnership">Kerjasama</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pesan *</label>
+                            <textarea name="message" rows="5" required placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%; padding: 1rem;">
+                            Kirim Pesan 📨
+                        </button>
+                    </form>
+                    
+                    <div id="contactSuccess" style="display: none; margin-top: 1rem;">
+                        <div class="success-message">
+                            <strong>✓ Pesan Berhasil Dikirim!</strong><br>
+                            Terima kasih telah menghubungi kami. Tim kami akan segera merespons pesan Anda.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="margin-top: 3rem; background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 30px var(--shadow); animation: fadeIn 0.6s ease-out 0.4s backwards;">
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 2rem; color: var(--primary); text-align: center;">Pertanyaan Yang Sering Diajukan</h3>
+                
+                <div style="display: grid; gap: 1.5rem;">
+                    <div style="border-left: 4px solid var(--secondary); padding-left: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Apakah produk parfum Giss Smile original?</h4>
+                        <p style="color: #666; line-height: 1.6;">Ya, semua produk kami 100% original dan kami berikan garansi keaslian. Setiap pembelian dilengkapi dengan sertifikat keaslian.</p>
+                    </div>
+                    
+                    <div style="border-left: 4px solid var(--secondary); padding-left: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Berapa lama pengiriman?</h4>
+                        <p style="color: #666; line-height: 1.6;">Untuk wilayah Jakarta dan sekitarnya 1-2 hari kerja. Untuk luar Jakarta 3-5 hari kerja tergantung lokasi.</p>
+                    </div>
+                    
+                    <div style="border-left: 4px solid var(--secondary); padding-left: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Apakah ada garansi atau kebijakan pengembalian?</h4>
+                        <p style="color: #666; line-height: 1.6;">Ya, kami memberikan garansi uang kembali 100% jika produk yang diterima rusak atau tidak sesuai. Klaim dapat dilakukan maksimal 7 hari setelah produk diterima.</p>
+                    </div>
+                    
+                    <div style="border-left: 4px solid var(--secondary); padding-left: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Bagaimana cara merawat parfum agar tahan lama?</h4>
+                        <p style="color: #666; line-height: 1.6;">Simpan parfum di tempat sejuk dan kering, hindari paparan sinar matahari langsung. Tutup botol dengan rapat setelah digunakan dan hindari menyimpan di kamar mandi.</p>
+                    </div>
+                    
+                    <div style="border-left: 4px solid var(--secondary); padding-left: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Apakah tersedia sample atau tester?</h4>
+                        <p style="color: #666; line-height: 1.6;">Ya, kami menyediakan sample size untuk beberapa produk pilihan. Silakan hubungi customer service kami untuk informasi lebih lanjut.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="section admin-panel" id="adminSection">
+        <h2 class="section-title">Admin Dashboard</h2>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showAdminTab('orders')">Pesanan</button>
+            <button class="admin-tab" onclick="showAdminTab('products')">Produk</button>
+            <button class="admin-tab" onclick="showAdminTab('customers')">Pelanggan</button>
+            <button class="admin-tab" onclick="showAdminTab('settings')">Pengaturan</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Orders Tab -->
+            <div class="tab-content active" id="ordersTab">
+                <h3>Daftar Pesanan</h3>
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>ID Pesanan</th>
+                            <th>Pelanggan</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-content" id="productsTab">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Daftar Produk</h3>
+                    <button class="btn btn-small" onclick="showAddProductModal()">+ Tambah Produk</button>
+                </div>
+                <table id="adminProductsTable">
+                    <thead>
+                        <tr>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Kategori</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Customers Tab -->
+            <div class="tab-content" id="customersTab">
+                <h3>Daftar Pelanggan</h3>
+                <table id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Telepon</th>
+                            <th>Total Pesanan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settingsTab">
+                <h3>Pengaturan Toko</h3>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label>Nama Toko</label>
+                        <input type="text" value="Giss Smile Parfume" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Toko</label>
+                        <input type="email" value="info@gisssmile.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telepon</label>
+                        <input type="tel" value="+62 812-3456-7890" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat</label>
+                        <textarea rows="3" required>Jl. Kemangi No. 123, Jakarta Selatan 12345</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Biaya Pengiriman (Rp)</label>
+                        <input type="number" value="25000" required>
+                    </div>
+                    <button type="submit" class="btn">Simpan Pengaturan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="showCheckoutModal()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Checkout</h2>
+                <button class="close-modal" onclick="closeModal('checkoutModal')">✕</button>
+            </div>
+            
+            <div id="checkoutSuccess" style="display: none;">
+                <div class="success-message">
+                    <h3 style="margin-bottom: 0.5rem;">✓ Pesanan Berhasil!</h3>
+                    <p>Terima kasih atas pesanan Anda. Kami akan segera memprosesnya.</p>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <p><strong>ID Pesanan: <span id="orderId"></span></strong></p>
+                    <button class="btn" onclick="closeModal('checkoutModal'); location.reload();">Kembali ke Toko</button>
+                </div>
+            </div>
+
+            <form id="checkoutForm">
+                <div class="order-summary">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div id="orderSummary"></div>
+                    <div class="order-total">
+                        <span>Total Pembayaran:</span>
+                        <span id="checkoutTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">Informasi Pengiriman</h3>
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor Telepon *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Lengkap *</label>
+                    <textarea name="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Kota *</label>
+                    <input type="text" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label>Kode Pos *</label>
+                    <input type="text" name="postalCode" required>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0;">Metode Pembayaran</h3>
+                <div class="form-group">
+                    <select name="paymentMethod" required>
+                        <option value="">Pilih Metode Pembayaran</option>
+                        <option value="transfer">Transfer Bank</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="ewallet">E-Wallet (OVO/GoPay/Dana)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Catatan Pesanan (Opsional)</label>
+                    <textarea name="notes" rows="2"></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; padding: 1rem;">
+                    Konfirmasi Pesanan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="productModalTitle">Tambah Produk</h2>
+                <button class="close-modal" onclick="closeModal('productModal')">✕</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Foto Produk</label>
+                    <div class="image-upload-container">
+                        <div class="image-preview" id="imagePreview" onclick="document.getElementById('productImageInput').click()">
+                            <div class="image-preview-placeholder">
+                                <div style="font-size: 3rem;">📷</div>
+                                <p>Klik untuk upload foto produk</p>
+                                <small style="color: #999;">Format: JPG, PNG, WEBP (Max 5MB)</small>
+                            </div>
+                        </div>
+                        <button type="button" class="remove-image-btn" onclick="removeProductImage(event)">✕</button>
+                        <button type="button" class="change-image-btn" onclick="document.getElementById('productImageInput').click(); event.stopPropagation();">Ganti Foto</button>
+                        <input type="file" id="productImageInput" accept="image/*" onchange="handleImageUpload(event)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nama Produk *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi *</label>
+                    <textarea name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Harga (Rp) *</label>
+                    <input type="number" name="price" required>
+                </div>
+                <div class="form-group">
+                    <label>Stok *</label>
+                    <input type="number" name="stock" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori *</label>
+                    <select name="category" required>
+                        <option value="men">Pria</option>
+                        <option value="women">Wanita</option>
+                        <option value="unisex">Unisex</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Emoji Icon (Jika tanpa foto)</label>
+                    <input type="text" name="icon" placeholder="🌸" maxlength="2">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Simpan Produk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Giss Smile Parfume</h3>
+                <p>Koleksi parfum eksklusif dengan kualitas premium untuk menemani setiap momen spesial Anda.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💼</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Tautan Cepat</h3>
+                <p><a href="#products" onclick="showSection('products')">Produk</a></p>
+                <p><a href="#about" onclick="showSection('about')">Tentang Kami</a></p>
+                <p><a href="#contact" onclick="showSection('contact')">Kontak</a></p>
+                <p><a href="#admin" onclick="showSection('admin')">Admin</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2841464e47684f415b5b5b4541444d064b4745">[email&#160;protected]</a></p>
+                <p>📱 +62 812-3456-7890</p>
+                <p>📍 Jl. Salagedang 2<br>CIpunagara </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Giss Smile Parfume. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

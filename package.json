@@ -1,0 +1,23 @@
+{
+  "name": "giss-smile-parfume",
+  "version": "1.0.0",
+  "description": "Website e-commerce untuk toko parfum mewah Giss Smile",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "echo 'Gunakan Live Server extension di VS Code atau jalankan: npm start'"
+  },
+  "keywords": [
+    "parfume",
+    "e-commerce",
+    "luxury",
+    "fragrance",
+    "store"
+  ],
+  "author": "Giss Smile Parfume",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/giss-smile-parfume.git"
+  }
+}
